@@ -1,0 +1,32 @@
+Release Notes: HRRR v4.1.23
+
+v4.1.23 - released December 9, 2026
+* Script changes to switch DBN alerts for archiving the 36-member 1-hour HRRRDAS forecasts and 1-hr HRRR CONUS forecasts from the 08Z cycle (valid at 09Z) to 1-hour forecasts from the 17Z cycle (valid at 18Z) to NOMADS.  
+   * The Warn on Forecast System (WoFS) needs these files put on NOMADS to support their efforts.  A 12-hour retention period on NOMADS is sufficient.
+
+
+* Repository Details
+   * Clone the hrrr.v4.1.23 branch of the HRRR GitHub repository using the following command (contains v4.1.23 release notes):
+* git clone -b hrrr.v4.1.23 https://github.com/NOAA-EMC/HRRR.git
+
+
+* script files changed
+   * scripts/conus/exhrrr_post.sh
+   * scripts/hrrrdas/exhrrr_fcst.sh
+
+* resource changes
+   * These changes do not result in any resource changes because the 08Z cycle files are directly replaced by the 17Z cycle files.
+
+
+* implementation instructions
+   * Retrieve the hrrr.v4.1.23 branch from GitHub, the v4.1.23 tag.
+   * Retrieve the following files/directories from /lfs/h1/ops/prod/packages/hrrr.v4.1.22:
+      * exec/
+      * fix/
+      * parm/alaska/hrrrak_run_freezeH2O.dat
+      * parm/conus/hrrr_run_freezeH2O.dat
+      * parm/hrrrdas/hrrrdas_QNWFA_QNIFA_Monthly_GFS
+      * parm/hrrrdas/hrrrdas_run_freezeH2O.dat
+      * sorc/hrrr_wrfpost.fd/gtg*
+      * sorc/hrrr_wrfpost.fd/map_routines.f90
+   * Run the forecast job for a single 17Z cycle for HRRRDAS, and the f01 post job for a single 17Z cycle for HRRR CONUS to ensure the DBN alerts are working as intended.  A full cycle test is not needed.
